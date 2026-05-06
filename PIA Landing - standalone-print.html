@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="PIA — acompañante inteligente en VIH/ITS. Información confiable, acompañamiento empático y navegación del SGSSS, 24/7, sin estigma." />
+<title>PIA · Profamilia Teleconecta</title>
+<template id="__bundler_thumbnail" data-bg-color="#faf7f5">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#faf7f5"/>
+    <text x="600" y="440" font-family="Georgia, serif" font-style="italic" font-size="320" font-weight="400" fill="#b8336a" text-anchor="middle">P.</text>
+    <circle cx="720" cy="280" r="14" fill="#b8336a"/>
+  </svg>
+</template>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@300..700&family=Newsreader:opsz,wght,ital@6..72,300..700,0..1&family=GT+Walsheim&family=Crimson+Pro:wght@300..700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300..700&family=Source+Serif+4:opsz,wght@8..60,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  @page { size: A4 portrait; margin: 1.2cm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: var(--paper) !important; }
+    .topbar { position: static !important; backdrop-filter: none !important; }
+    .nav .nav-cta, .nav-link { display: none !important; }
+    section.block, .hero, .closing { padding: 32px 0 !important; break-inside: avoid; }
+    .hero { break-after: page; }
+    .block { break-before: auto; break-inside: avoid-page; }
+    #demo, #privacidad, #capacidades, #audiencia { break-before: page; }
+    .closing { break-before: page; }
+    footer { break-before: page; padding: 32px 0 !important; }
+    .demo-wrap { padding: 24px !important; gap: 24px !important; }
+    .phone { transform: scale(0.75); transform-origin: top center; }
+    .scenario-btn:hover, .feature-card:hover, .audience-cell:hover, .btn:hover { transform: none !important; }
+    a { text-decoration: none !important; }
+    .pia-mark { font-size: 64px !important; }
+    .hero h1 { font-size: 56px !important; }
+    .block-head h2, .demo-h, .closing h2 { font-size: 40px !important; }
+    .step-num { font-size: 56px !important; }
+    .cap-row { padding: 18px 0 !important; }
+    .cap-title { font-size: 22px !important; }
+    .test q { font-size: 17px !important; }
+  }
+
+  :root {
+    /* Refined Profamilia magenta — desaturated, editorial */
+    --ink: #1a1418;
+    --ink-2: #3a3138;
+    --ink-3: #6e646a;
+    --ink-4: #a89ea4;
+    --paper: #faf7f5;
+    --paper-2: #f3ede9;
+    --paper-3: #ebe2dc;
+    --rule: #2a2226;
+
+    --magenta: #b8336a;        /* refined, deeper than #e91e63 */
+    --magenta-deep: #7a1f47;
+    --magenta-soft: #f1d9e3;
+    --plum: #4a1d3a;
+    --whatsapp: #128c4a;
+
+    --serif: "Fraunces", "Source Serif 4", Georgia, serif;
+    --serif-display: "Instrument Serif", "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --maxw: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--magenta); color: var(--paper); }
+
+  .container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ───────── Top bar ───────── */
+  .topbar {
+    border-bottom: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.2) blur(8px);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--serif-display);
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+  .brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--magenta);
+    display: inline-block;
+    transform: translateY(-3px);
+  }
+  .brand .by {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .nav {
+    display: flex; gap: 28px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .nav a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav a:hover { color: var(--magenta); }
+  .nav-cta {
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--magenta); }
+
+  @media (max-width: 820px) {
+    .nav .nav-link { display: none; }
+  }
+
+  /* ───────── Hero ───────── */
+  .hero {
+    padding: 88px 0 72px;
+    border-bottom: 1px solid color-mix(in oklch, var(--ink) 10%, transparent);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    align-items: end;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--magenta);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--magenta);
+  }
+  .hero h1 {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--magenta);
+    font-family: var(--serif-display);
+  }
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    margin-top: 40px;
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover {
+    background: var(--magenta);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: color-mix(in oklch, var(--ink) 25%, transparent);
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: var(--paper-2);
+  }
+  .btn svg { width: 16px; height: 16px; }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--paper-2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* meta strip below hero */
+  .hero-meta {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-top: 28px;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 10%, transparent);
+  }
+  .meta-item .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .meta-item .val {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ───────── Section base ───────── */
+  section.block { padding: 120px 0; border-bottom: 1px solid color-mix(in oklch, var(--ink) 10%, transparent); }
+  .block-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    margin-bottom: 64px;
+    align-items: end;
+  }
+  .block-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--magenta);
+  }
+  .block-head h2 {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .block-head h2 em { font-style: italic; color: var(--magenta); }
+  .block-head .lede {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 820px) {
+    .block-head { grid-template-columns: 1fr; gap: 24px; }
+    section.block { padding: 80px 0; }
+  }
+
+  /* ───────── Audience ───────── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1px;
+    background: color-mix(in oklch, var(--ink) 10%, transparent);
+    border: 1px solid color-mix(in oklch, var(--ink) 10%, transparent);
+    border-radius: 2px;
+  }
+  .audience-cell {
+    background: var(--paper);
+    padding: 28px;
+    grid-column: span 4;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 180px;
+    transition: background 0.3s;
+  }
+  .audience-cell:hover { background: var(--paper-2); }
+  .audience-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+  }
+  .audience-label {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-top: 16px;
+  }
+  .audience-cell:nth-child(7) { grid-column: span 12; background: var(--ink); color: var(--paper); }
+  .audience-cell:nth-child(7) .audience-num { color: color-mix(in oklch, var(--paper) 60%, transparent); }
+  .audience-cell:nth-child(7) .audience-label { color: var(--paper); font-style: italic; }
+
+  @media (max-width: 820px) {
+    .audience-cell { grid-column: span 12; }
+  }
+
+  /* ───────── Capabilities ───────── */
+  .cap-list { display: grid; grid-template-columns: 1fr; }
+  .cap-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 2fr 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 14%, transparent);
+    align-items: baseline;
+  }
+  .cap-row:last-child { border-bottom: 1px solid color-mix(in oklch, var(--ink) 14%, transparent); }
+  .cap-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--magenta);
+    letter-spacing: 0.1em;
+    padding-top: 6px;
+  }
+  .cap-title {
+    font-family: var(--serif-display);
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .cap-desc {
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .cap-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  @media (max-width: 820px) {
+    .cap-row { grid-template-columns: 1fr; gap: 12px; }
+    .cap-tag { text-align: left; }
+  }
+
+  /* ───────── Demo / Chat ───────── */
+  .demo-wrap {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .demo-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--magenta-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 24px;
+  }
+  .demo-h {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .demo-h em { font-style: italic; color: #f5b6cf; }
+  .demo-p {
+    margin-top: 20px;
+    color: color-mix(in oklch, var(--paper) 75%, transparent);
+    font-size: 16.5px;
+    line-height: 1.55;
+    max-width: 42ch;
+  }
+  .scenario-list {
+    margin-top: 32px;
+    display: grid;
+    gap: 8px;
+  }
+  .scenario-btn {
+    display: flex; align-items: center; gap: 16px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid color-mix(in oklch, var(--paper) 18%, transparent);
+    color: var(--paper);
+    padding: 16px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    transition: all 0.2s;
+  }
+  .scenario-btn:hover {
+    border-color: var(--magenta);
+    background: color-mix(in oklch, var(--magenta) 12%, transparent);
+  }
+  .scenario-btn.active {
+    border-color: var(--magenta);
+    background: var(--magenta);
+  }
+  .scenario-btn .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: color-mix(in oklch, var(--paper) 60%, transparent);
+    letter-spacing: 0.1em;
+  }
+  .scenario-btn.active .num { color: color-mix(in oklch, var(--paper) 80%, transparent); }
+  .scenario-btn .label { font-weight: 500; }
+
+  /* WhatsApp phone */
+  .phone {
+    width: 320px;
+    height: 640px;
+    background: #0b141a;
+    border-radius: 36px;
+    padding: 8px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+    margin: 0 auto;
+    position: relative;
+  }
+  .phone-screen {
+    background: #0b141a;
+    border-radius: 30px;
+    height: 100%;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .wa-status {
+    height: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 600;
+    font-family: -apple-system, system-ui, sans-serif;
+    background: #1f2c33;
+  }
+  .wa-status .right { display: flex; gap: 4px; align-items: center; }
+  .wa-header {
+    background: #1f2c33;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .wa-back { color: #aebac1; font-size: 18px; }
+  .wa-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--magenta) 0%, var(--plum) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: var(--serif-display);
+    font-size: 18px;
+  }
+  .wa-name { color: #e9edef; font-size: 14.5px; font-weight: 500; }
+  .wa-status-text { color: #8696a0; font-size: 11.5px; }
+  .wa-icons { margin-left: auto; display: flex; gap: 18px; color: #aebac1; font-size: 14px; }
+
+  .wa-chat {
+    flex: 1;
+    background-color: #0b141a;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(184,51,106,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(74,29,58,0.06) 0%, transparent 50%);
+    padding: 16px 12px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 6px;
+    scroll-behavior: smooth;
+  }
+  .wa-chat::-webkit-scrollbar { width: 0; }
+
+  .bubble {
+    max-width: 82%;
+    padding: 7px 10px 8px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #e9edef;
+    position: relative;
+    word-wrap: break-word;
+    animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble.them {
+    background: #202c33;
+    align-self: flex-start;
+    border-top-left-radius: 2px;
+  }
+  .bubble.me {
+    background: #005c4b;
+    align-self: flex-end;
+    border-top-right-radius: 2px;
+  }
+  .bubble .time {
+    font-size: 10px;
+    color: #8696a0;
+    margin-left: 8px;
+    float: right;
+    margin-top: 4px;
+  }
+  .bubble.me .time { color: #a5d6c1; }
+  .bubble.system {
+    align-self: center;
+    background: rgba(134, 150, 160, 0.15);
+    color: #8696a0;
+    font-size: 11px;
+    border-radius: 6px;
+    padding: 4px 10px;
+    text-align: center;
+  }
+  .bubble.option-list {
+    background: #202c33;
+    align-self: flex-start;
+    padding: 10px 0 4px;
+    width: 80%;
+  }
+  .bubble.option-list .opt {
+    padding: 8px 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    color: #00a884;
+    text-align: center;
+    cursor: pointer;
+  }
+  .bubble.option-list .opt-title {
+    padding: 0 12px 8px;
+    font-size: 13.5px;
+  }
+
+  .typing {
+    background: #202c33;
+    align-self: flex-start;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-top-left-radius: 2px;
+    display: inline-flex;
+    gap: 4px;
+  }
+  .typing span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #8696a0;
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-3px); opacity: 1; }
+  }
+
+  .wa-input {
+    background: #1f2c33;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .wa-input-box {
+    flex: 1;
+    background: #2a3942;
+    border-radius: 18px;
+    padding: 8px 14px;
+    color: #8696a0;
+    font-size: 13px;
+  }
+  .wa-send {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #00a884;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .demo-wrap { grid-template-columns: 1fr; gap: 40px; padding: 32px; }
+  }
+
+  /* ───────── How it works ───────── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: color-mix(in oklch, var(--ink) 12%, transparent);
+    border: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+  }
+  .step {
+    background: var(--paper);
+    padding: 40px 32px;
+    min-height: 320px;
+    display: flex; flex-direction: column;
+  }
+  .step-num {
+    font-family: var(--serif-display);
+    font-size: 80px;
+    line-height: 1;
+    color: var(--magenta);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .step p {
+    color: var(--ink-2);
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 820px) { .steps-grid { grid-template-columns: 1fr; } }
+
+  /* ───────── Privacy ───────── */
+  .privacy-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .privacy-img {
+    aspect-ratio: 1 / 1;
+    background: var(--paper-2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .privacy-list {
+    list-style: none;
+  }
+  .privacy-list li {
+    padding: 18px 0;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 14%, transparent);
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 16px;
+    align-items: start;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .privacy-list li:last-child { border-bottom: 1px solid color-mix(in oklch, var(--ink) 14%, transparent); }
+  .privacy-list .check {
+    color: var(--magenta);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 820px) { .privacy-block { grid-template-columns: 1fr; } }
+
+  /* ───────── Testimonials ───────── */
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .test {
+    border-top: 2px solid var(--magenta);
+    padding-top: 24px;
+  }
+  .test-mark {
+    font-family: var(--serif-display);
+    font-size: 64px;
+    line-height: 0.5;
+    color: var(--magenta);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .test q {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--ink);
+    quotes: none;
+    text-wrap: pretty;
+  }
+  .test q::before, .test q::after { content: ""; }
+  .test-meta {
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+  .test-note {
+    margin-top: 32px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  @media (max-width: 820px) { .test-grid { grid-template-columns: 1fr; } }
+
+  /* ───────── CTA closing ───────── */
+  .closing {
+    padding: 140px 0;
+    background: var(--magenta);
+    color: var(--paper);
+    text-align: center;
+  }
+  .closing h2 {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    margin-bottom: 32px;
+  }
+  .closing p {
+    font-size: 18px;
+    max-width: 50ch;
+    margin: 0 auto 40px;
+    color: color-mix(in oklch, var(--paper) 88%, transparent);
+    text-wrap: pretty;
+  }
+  .closing .btn-primary {
+    background: var(--paper);
+    color: var(--magenta-deep);
+  }
+  .closing .btn-primary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ───────── Footer ───────── */
+  footer {
+    background: var(--paper);
+    padding: 80px 0 40px;
+    color: var(--ink-2);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid color-mix(in oklch, var(--ink) 14%, transparent);
+  }
+  .footer-brand .brand { font-size: 32px; margin-bottom: 12px; }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--ink-3);
+    max-width: 32ch;
+    line-height: 1.5;
+  }
+  .footer-col h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: grid; gap: 8px; }
+  .footer-col a {
+    text-decoration: none;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--magenta); }
+
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ───────── Photo placeholder ───────── */
+  .photo-ph {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(135deg,
+        var(--paper-3) 0 16px,
+        var(--paper-2) 16px 32px);
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    padding: 16px;
+  }
+  .photo-ph::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, color-mix(in oklch, var(--ink) 25%, transparent) 100%);
+    pointer-events: none;
+  }
+  .photo-ph .ph-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--paper);
+    padding: 4px 8px;
+    border: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+    z-index: 1;
+  }
+
+  /* PIA mark in hero */
+  .pia-mark {
+    position: absolute;
+    top: 32px; right: 32px;
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 96px;
+    color: var(--paper);
+    z-index: 2;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <span>PIA</span>
+      <span class="dot"></span>
+      <span class="by">Profamilia · Teleconecta</span>
+    </div>
+    <nav class="nav">
+      <a href="#audiencia" class="nav-link">Para quién</a>
+      <a href="#capacidades" class="nav-link">Qué hace</a>
+      <a href="#demo" class="nav-link">Demo</a>
+      <a href="#privacidad" class="nav-link">Privacidad</a>
+      <a href="https://wa.me/57300XXXXXXX?text=Hola%20PIA" class="nav-cta" target="_blank">Hablar con PIA</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Una iniciativa de Profamilia · Fondo Mundial</div>
+        <h1>Información&nbsp;confiable, acompañamiento <em>empático.</em></h1>
+        <p class="hero-sub">PIA es tu acompañante inteligente en VIH e ITS. Navegación del SGSSS, 24/7, sin estigma y desde tu celular. Aquí para escucharte, informarte y conectarte con los servicios que necesitas.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/57300XXXXXXX?text=Hola%20PIA,%20necesito%20información" class="btn btn-primary" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Hablar con PIA
+          </a>
+          <a href="#demo" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+            Ver demo · 2 min
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-ph">
+          <div class="ph-label">PHOTO · Joven en su día a día con celular</div>
+        </div>
+        <div class="pia-mark">P.</div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="label">Disponibilidad</div>
+        <div class="val">24/7, todos los días</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Canal</div>
+        <div class="val">WhatsApp · sin descargas</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Idioma</div>
+        <div class="val">Español incluyente</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Cobertura</div>
+        <div class="val">Territorio nacional · Colombia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Audience -->
+<section class="block" id="audiencia">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">01 · Audiencia</div>
+      <div>
+        <h2>Un espacio seguro, confidencial y libre de <em>juicio</em>.</h2>
+        <p class="lede" style="margin-top: 28px;">PIA conversa con quienes históricamente han enfrentado barreras al acceder a servicios de salud sexual.</p>
+      </div>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-cell">
+        <div class="audience-num">A.01</div>
+        <div class="audience-label">Hombres que tienen sexo con hombres</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.02</div>
+        <div class="audience-label">Mujeres trans y personas transgénero</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.03</div>
+        <div class="audience-label">Personas que se inyectan drogas</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.04</div>
+        <div class="audience-label">Trabajadoras sexuales</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.05</div>
+        <div class="audience-label">Población migrante</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.06</div>
+        <div class="audience-label">Jóvenes en contexto de vulnerabilidad</div>
+      </div>
+      <div class="audience-cell">
+        <div class="audience-num">A.07</div>
+        <div class="audience-label">Y cualquier persona que busque información sobre VIH/ITS — sin requisitos, sin formularios.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities -->
+<section class="block" id="capacidades" style="background: var(--paper-2);">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">02 · Capacidades</div>
+      <div>
+        <h2>Seis maneras en que PIA <em>acompaña.</em></h2>
+        <p class="lede" style="margin-top: 28px;">Desde resolver una duda hasta conectar con un teleorientador humano. Cada interacción está respaldada por evidencia de OMS, OPS y MinSalud.</p>
+      </div>
+    </div>
+
+    <div class="cap-list">
+      <div class="cap-row">
+        <div class="cap-num">C.01</div>
+        <div class="cap-title">Información sobre VIH e ITS</div>
+        <div class="cap-desc">Síntomas, prevención, pruebas diagnósticas, tratamiento y manejo. Respuestas basadas en evidencia científica de OMS, OPS y MinSalud.</div>
+        <div class="cap-tag">Educación</div>
+      </div>
+      <div class="cap-row">
+        <div class="cap-num">C.02</div>
+        <div class="cap-title">Prevención combinada</div>
+        <div class="cap-desc">Información sobre PrEP, PEP, condón y reducción de riesgos. Conexión con servicios de prevención cerca de ti.</div>
+        <div class="cap-tag">Prevención</div>
+      </div>
+      <div class="cap-row">
+        <div class="cap-num">C.03</div>
+        <div class="cap-title">Navegación del SGSSS</div>
+        <div class="cap-desc">¿Cómo afiliarme? ¿Dónde me atienden? ¿Qué hago si me niegan el servicio? Te orientamos en cada paso del sistema de salud.</div>
+        <div class="cap-tag">Orientación</div>
+      </div>
+      <div class="cap-row">
+        <div class="cap-num">C.04</div>
+        <div class="cap-title">Adherencia y seguimiento</div>
+        <div class="cap-desc">Recordatorios, manejo de efectos secundarios, apoyo emocional para mantener tu tratamiento de forma sostenida.</div>
+        <div class="cap-tag">Cuidado</div>
+      </div>
+      <div class="cap-row">
+        <div class="cap-num">C.05</div>
+        <div class="cap-title">Derivación inteligente</div>
+        <div class="cap-desc">Si tu caso requiere atención humana, PIA te conecta automáticamente con teleorientadores u OBC de tu territorio — sin que tengas que repetir tu historia.</div>
+        <div class="cap-tag">Conexión</div>
+      </div>
+      <div class="cap-row">
+        <div class="cap-num">C.06</div>
+        <div class="cap-title">Reporte de estigma</div>
+        <div class="cap-desc">Canales seguros para denunciar barreras, discriminación o negación de servicios en salud, con seguimiento institucional.</div>
+        <div class="cap-tag">Derechos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Demo -->
+<section class="block" id="demo">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">03 · Demostración</div>
+      <div>
+        <h2>Mira cómo <em>conversa</em> PIA.</h2>
+        <p class="lede" style="margin-top: 28px;">Tres escenarios reales. Pulsa cualquiera para verlo desplegarse en tiempo real.</p>
+      </div>
+    </div>
+
+    <div class="demo-wrap" id="demo-component">
+      <!-- React mounts here -->
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">04 · Funcionamiento</div>
+      <div>
+        <h2>Tres pasos. Sin descargas. Sin <em>filas.</em></h2>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">i</div>
+        <h3>Pulsa "Hablar con PIA"</h3>
+        <p>Se abre WhatsApp automáticamente en tu celular. No necesitas descargar ninguna app adicional ni crear una cuenta.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">ii</div>
+        <h3>Saluda o escribe tu pregunta</h3>
+        <p>PIA te responde en segundos, con empatía y precisión. Usa tu propio lenguaje, sin formalismos ni protocolos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">iii</div>
+        <h3>Recibe orientación o derivación</h3>
+        <p>Si necesitas atención humana, PIA te conecta sin que tengas que repetir tu historia. La transición es continua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="block" id="privacidad" style="background: var(--paper-2);">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">05 · Privacidad</div>
+      <div>
+        <h2>Tu privacidad <em>no se negocia.</em></h2>
+      </div>
+    </div>
+
+    <div class="privacy-block">
+      <div class="privacy-img">
+        <div class="photo-ph">
+          <div class="ph-label">PHOTO · Detalle de manos sobre celular, baja exposición</div>
+        </div>
+      </div>
+      <div>
+        <ul class="privacy-list">
+          <li><span class="check">01</span><span>PIA no almacena datos clínicos sensibles sin tu consentimiento explícito.</span></li>
+          <li><span class="check">02</span><span>Puedes borrar tu historial de conversación en cualquier momento.</span></li>
+          <li><span class="check">03</span><span>Cumplimos la Ley 1581 de 2012 de protección de datos personales.</span></li>
+          <li><span class="check">04</span><span>Nunca compartimos tu información con terceros sin autorización.</span></li>
+          <li><span class="check">05</span><span>PIA no diagnostica ni reemplaza la atención médica profesional.</span></li>
+          <li><span class="check">06</span><span>Encriptación end-to-end en todas las conversaciones de WhatsApp.</span></li>
+        </ul>
+        <p style="margin-top: 32px;"><a href="#" style="color: var(--magenta); text-decoration: underline; text-underline-offset: 4px; font-size: 14px;">Ver política de privacidad completa →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div class="block-eyebrow">06 · Voces</div>
+      <div>
+        <h2>Lo que dicen quienes ya <em>conversan</em> con PIA.</h2>
+      </div>
+    </div>
+
+    <div class="test-grid">
+      <div class="test">
+        <div class="test-mark">"</div>
+        <q>PIA me explicó sobre PrEP sin juzgarme. Por fin alguien que me entendió y me dio información clara sin hacerme sentir incómodo.</q>
+        <div class="test-meta">Carlos · 24 · Medellín</div>
+      </div>
+      <div class="test">
+        <div class="test-mark">"</div>
+        <q>Me ayudó a navegar mi EPS para conseguir mi tratamiento. No me sentí sola. El teleorientador me llamó en menos de dos horas.</q>
+        <div class="test-meta">Andrea · Mujer trans · Cali</div>
+      </div>
+      <div class="test">
+        <div class="test-mark">"</div>
+        <q>Tenía miedo de hacerme la prueba. PIA me acompañó en todo el proceso y hasta me recordó cuándo recoger los resultados.</q>
+        <div class="test-meta">Miguel · 31 · Bogotá</div>
+      </div>
+    </div>
+    <div class="test-note">Testimonios ilustrativos basados en escenarios reales de uso.</div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="closing">
+  <div class="container">
+    <h2>Empieza la conversación.</h2>
+    <p>Sin formularios, sin filas, sin juicio. Solo escribe «Hola» y PIA estará ahí.</p>
+    <a href="https://wa.me/57300XXXXXXX?text=Hola%20PIA" class="btn btn-primary" target="_blank">
+      Hablar con PIA por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><span>PIA</span><span class="dot"></span></div>
+        <p>Estrategia de tele-orientación y navegación comunitaria de Profamilia, en el marco del proyecto Teleconecta.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:contacto@teleconecta.profamilia.org.co">contacto@teleconecta.profamilia.org.co</a></li>
+          <li><a href="tel:300XXXXXXX">Línea: 300 XXX XXXX</a></li>
+          <li><a href="https://www.profamilia.org.co" target="_blank">profamilia.org.co</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Marco</h4>
+        <ul>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos de uso</a></li>
+          <li><a href="#">Enfoque de derechos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Aliados</h4>
+        <ul>
+          <li><a href="#">Asociación Profamilia</a></li>
+          <li><a href="#">Fondo Mundial</a></li>
+          <li><a href="#">MinSalud · OPS · OMS</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Profamilia · Todos los derechos reservados</div>
+      <div>Proyecto COL-H-PRF · 2026–2028</div>
+    </div>
+  </div>
+</footer>
+
+<!-- React for the chat demo + tweaks -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="chat-demo.jsx"></script>
+<script type="text/babel" src="tweaks.jsx"></script>
+<script type="text/babel">
+  // Auto-print after fonts + Babel scripts settle
+  (async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    setTimeout(() => window.print(), 800);
+  })();
+</script>
+
+</body>
+</html>
